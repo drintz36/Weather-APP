@@ -13,20 +13,24 @@ export default function Forecast({ forecast }) {
     <div className="flex justify-center gap-4 mt-6">
       {forecast.map((day, index) => {
         let image = clear;
+        const main = day.main ? day.main.toLowerCase() : "";
 
-        if (day.main === "clouds") image = clouds;
-        if (day.main === "clear") image = clear;
-        if (day.main === "drizzle") image = drizzle;
-        if (day.main === "clouds") image = clouds;
-        if (day.main === "rain") image = rain;
-        if (day.main === "thunderstorm") image = thunderstorm;
-        if (day.main === "snow") image = snow;
-        if (day.main === "atmosphere") image = atmosphere;
+        if (main === "clouds") image = clouds;
+        if (main === "clear") image = clear;
+        if (main === "drizzle") image = drizzle;
+        if (main === "rain") image = rain;
+        if (main === "thunderstorm") image = thunderstorm;
+        if (main === "snow") image = snow;
+        if (main === "atmosphere") image = atmosphere;
 
         return (
-          <div key={index} className="text-center">
+          <div key={index} className="text-center mt-3">
             <div className="font-bold">{day.day}</div>
-            <img src={image} alt={day.main} className="w-12 mx-auto my-1" />
+            <img
+              src={image}
+              alt={day.main}
+              className="mx-auto my-1 w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 object-contain"
+            />
             <div>{day.temp}°C</div>
           </div>
         );
